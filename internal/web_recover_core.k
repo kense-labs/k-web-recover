@@ -1,4 +1,4 @@
-namespace core;
+namespace web_recover_core;
 import std;
 
 // Error kind: 1=bad_request, 2=unauthorized, 3=not_found, 4=rate_limited, 5=panic/internal

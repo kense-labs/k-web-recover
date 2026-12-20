@@ -1,6 +1,6 @@
 namespace web_recover;
 import std;
-import .internal.core;
+import .internal.web_recover_core;
 
 struct RecoverResponse {
     ok:               bool = false,
@@ -24,7 +24,7 @@ fn handle_error(
     debug_mode: bool,
     body_out:   u8[>..]&,
 ) -> RecoverResponse {
-    let st = core::map_status(kind);
+    let st = web_recover_core::map_status(kind);
     if st == 0 {
         return RecoverResponse { ok: false, rc: 1, status: 500, redacted: true, context_released: true };
     }
@@ -33,7 +33,7 @@ fn handle_error(
     }
     body_out.clear();
     body_out.append("{\"title\":\"");
-    body_out.append(core::safe_title(kind));
+    body_out.append(web_recover_core::safe_title(kind));
     body_out.append("\",\"request_id\":\"");
     body_out.append(req_id);
     var redacted = true;
