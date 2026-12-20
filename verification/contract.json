@@ -1,0 +1,8 @@
+{
+  "scope": "Web 异常与 Panic 恢复转 RFC 9457 HTTP 错误响应：生产环境敏感细节脱敏、关联 ID 保留及上下文释放标记。",
+  "domain": "错误分类（客户端/鉴权/限流/内部崩溃）、生产与调试模式、请求 ID 缺失边界。",
+  "mutant": [
+    "debug_mode && detail.len > 0",
+    "!debug_mode && detail.len > 0"
+  ]
+}
