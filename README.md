@@ -1,6 +1,6 @@
 # k-web-recover
 
-K0452 · 异常转响应 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0452 · 异常转响应 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Web 异常与 Panic 恢复转 RFC 9457 HTTP 错误响应：生产环境敏感细节脱敏、关联 ID 保留及上下文释放标记。
 
@@ -11,7 +11,7 @@ Web 异常与 Panic 恢复转 RFC 9457 HTTP 错误响应：生产环境敏感细
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_recover;`：
 
 ```sh
-k add kense-labs/k-web-recover --version "^0.1.0"
+k add kense-labs/k-web-recover --version "^0.1.1"
 k lock
 k audit
 ```
