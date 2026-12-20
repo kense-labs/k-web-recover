@@ -20,5 +20,11 @@ fn main() {
     // 03: replay 429 rate limit
     let r3 = web_recover::handle_error(4, "req-99", "", true, body);
     assert(r3.ok && r3.status == 429 && r3.redacted);
+    // diagnostic coverage
+    assert(web_recover::recover_diagnostic(0) == "ok");
+    assert(web_recover::recover_diagnostic(1) == "unknown_error_kind");
+    assert(web_recover::recover_diagnostic(2) == "missing_request_id");
+    assert(web_recover::recover_diagnostic(99) == "unknown_recover_error");
+    assert(web_recover::recover_diagnostic(-1) == "unknown_recover_error");
     print("E2E OK");
 }
