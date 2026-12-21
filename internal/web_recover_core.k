@@ -2,7 +2,7 @@ namespace web_recover_core;
 import std;
 
 // Error kind: 1=bad_request, 2=unauthorized, 3=not_found, 4=rate_limited, 5=panic/internal
-fn map_status(kind: i64) -> i64 {
+inline fn map_status(kind: i64) -> i64 {
     if kind == 1 { return 400; }
     if kind == 2 { return 401; }
     if kind == 3 { return 404; }
@@ -11,7 +11,7 @@ fn map_status(kind: i64) -> i64 {
     return 0;
 }
 
-fn safe_title(kind: i64) -> const u8[:] {
+inline fn safe_title(kind: i64) -> const u8[:] {
     if kind == 1 { return "Bad Request"; }
     if kind == 2 { return "Unauthorized"; }
     if kind == 3 { return "Not Found"; }

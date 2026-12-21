@@ -10,14 +10,14 @@ struct RecoverResponse {
     context_released: bool = true,
 }
 
-fn recover_diagnostic(rc: i64) -> const u8[:] {
+inline fn recover_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown_error_kind"; }
     if rc == 2 { return "missing_request_id"; }
     return "unknown_recover_error";
 }
 
-fn handle_error(
+inline fn handle_error(
     kind:       i64,
     req_id:     const u8[:],
     detail:     const u8[:],
